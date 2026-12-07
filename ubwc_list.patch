@@ -1,0 +1,17 @@
+diff --git a/src/freedreno/vulkan/tu_formats.cc b/src/freedreno/vulkan/tu_formats.cc
+index 94f8e5298e9..03bcbdc2075 100644
+--- a/src/freedreno/vulkan/tu_formats.cc
++++ b/src/freedreno/vulkan/tu_formats.cc
+@@ -84,6 +84,12 @@ tu6_mutable_format_list_ubwc_compatible(const struct fd_dev_info *info,
+    if (fmt_list->viewFormatCount == 1)
+       return true;
+ 
++   /* Cemu: emulators list every format a texture could be viewed as, but almost never
++    * actually reinterpret across UBWC compression types. Keep UBWC for those images.
++    */
++   if (getenv("CEMU_TU_STRICT_UBWC") == NULL)
++      return true;
++
+    enum fd6_ubwc_compat_type type =
+       tu6_ubwc_compat_mode(info, fmt_list->pViewFormats[0]);
+    if (type == FD6_UBWC_UNKNOWN_COMPAT)
