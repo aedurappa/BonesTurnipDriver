@@ -21,16 +21,33 @@ Both are based on Mesa 26.3.0-devel (commit `b9a2bf372bf`). The Nightly change i
 
 ### Supported devices
 
-- **GPU:** Qualcomm Adreno 6xx and 7xx
-  - Snapdragon 8 Gen 3 (Adreno 750)
-  - Snapdragon 8 Gen 2 (Adreno 740)
-  - Snapdragon 8 Gen 1 / 8+ Gen 1 (Adreno 730)
-  - Snapdragon 888 / 888+ (Adreno 660)
-  - Snapdragon 865 / 865+ / 870 (Adreno 650)
-  - Snapdragon 855 / 855+ / 860 (Adreno 640)
-  - Other Adreno 6xx chips supported by Turnip
-- **Android:** 13 or newer
-- **Not supported:** Exynos, MediaTek Dimensity and other phones with Mali or Xclipse GPUs
+Android 13 or newer, with one of these Snapdragon chips:
+
+| Snapdragon | GPU | |
+|---|---|---|
+| 8 Elite Gen 5 | Adreno 840 | ✅ |
+| 8 Elite | Adreno 830 | ✅ |
+| 8 Gen 3 | Adreno 750 | ✅ |
+| 8s Gen 3 | Adreno 735 | ✅ |
+| 8 Gen 2 | Adreno 740 | ✅ |
+| 8 Gen 1 / 8+ Gen 1 | Adreno 730 | ✅ |
+| 7+ Gen 2 | Adreno 725 | ✅ |
+| 7 Gen 4 | Adreno 722 | ✅ |
+| 7 Gen 1 | Adreno 644 | ✅ |
+| 888 / 888+ | Adreno 660 | ✅ |
+| 865 / 865+ / 870 | Adreno 650 | ✅ |
+| 855 / 855+ / 860 | Adreno 640 | ✅ |
+| 845 | Adreno 630 | ✅ |
+| 765G / 768G | Adreno 620 | ✅ |
+| 730 / 730G / 732G | Adreno 618 | ✅ |
+| 750G / 695 | Adreno 619 | ✅ |
+| 8s Gen 4 | Adreno 825 | ❌ |
+| 7+ Gen 3 | Adreno 732 | ❌ |
+| 7 Gen 3 | Adreno 720 | ❌ |
+| 7s Gen 3 / 7s Gen 2 / 6 Gen 1 | Adreno 710 | ❌ |
+
+❌ = this Mesa version does not know the GPU, so the driver will not load.
+Exynos, MediaTek Dimensity and other chips with Mali or Xclipse GPUs are not supported.
 
 ### How to use
 
@@ -61,16 +78,33 @@ Bones Driver는 퀄컴 Adreno GPU용 오픈소스 Vulkan 드라이버인 **Mesa 
 
 ### 지원 기기
 
-- **GPU:** 퀄컴 Adreno 6xx, 7xx
-  - 스냅드래곤 8 Gen 3 (Adreno 750)
-  - 스냅드래곤 8 Gen 2 (Adreno 740)
-  - 스냅드래곤 8 Gen 1 / 8+ Gen 1 (Adreno 730)
-  - 스냅드래곤 888 / 888+ (Adreno 660)
-  - 스냅드래곤 865 / 865+ / 870 (Adreno 650)
-  - 스냅드래곤 855 / 855+ / 860 (Adreno 640)
-  - Turnip이 지원하는 그 밖의 Adreno 6xx 칩
-- **안드로이드:** 13 이상
-- **지원 안 함:** 엑시노스, 미디어텍 디멘시티 등 Mali·Xclipse GPU를 쓰는 기기
+안드로이드 13 이상, 아래 스냅드래곤 칩이 필요합니다.
+
+| 스냅드래곤 | GPU | |
+|---|---|---|
+| 8 Elite Gen 5 | Adreno 840 | ✅ |
+| 8 Elite | Adreno 830 | ✅ |
+| 8 Gen 3 | Adreno 750 | ✅ |
+| 8s Gen 3 | Adreno 735 | ✅ |
+| 8 Gen 2 | Adreno 740 | ✅ |
+| 8 Gen 1 / 8+ Gen 1 | Adreno 730 | ✅ |
+| 7+ Gen 2 | Adreno 725 | ✅ |
+| 7 Gen 4 | Adreno 722 | ✅ |
+| 7 Gen 1 | Adreno 644 | ✅ |
+| 888 / 888+ | Adreno 660 | ✅ |
+| 865 / 865+ / 870 | Adreno 650 | ✅ |
+| 855 / 855+ / 860 | Adreno 640 | ✅ |
+| 845 | Adreno 630 | ✅ |
+| 765G / 768G | Adreno 620 | ✅ |
+| 730 / 730G / 732G | Adreno 618 | ✅ |
+| 750G / 695 | Adreno 619 | ✅ |
+| 8s Gen 4 | Adreno 825 | ❌ |
+| 7+ Gen 3 | Adreno 732 | ❌ |
+| 7 Gen 3 | Adreno 720 | ❌ |
+| 7s Gen 3 / 7s Gen 2 / 6 Gen 1 | Adreno 710 | ❌ |
+
+❌ = 이 Mesa 버전이 모르는 GPU라서 드라이버가 로드되지 않습니다.
+엑시노스, 미디어텍 디멘시티 등 Mali·Xclipse GPU를 쓰는 칩은 지원하지 않습니다.
 
 ### 사용법
 
