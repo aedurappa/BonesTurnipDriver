@@ -14,10 +14,20 @@ Download it from [Releases](../../releases).
 
 | Version | What it is |
 |---|---|
-| **Stable** | Built from a recent Mesa development snapshot (26.3.0-devel) for newer Turnip fixes and features. The whole driver is compiled with `-O3` and tuned for the Cortex-X3 class cores of recent Snapdragon chips, to cut the CPU time the driver spends recording and submitting work. Best compatibility, recommended for most games. |
+| **Stable** | Built from Mesa 26.3.1, the latest stable Mesa release, with all its Turnip fixes and newer GPU support. The whole driver is compiled with `-O3` and tuned for the Cortex-X3 class cores of recent Snapdragon chips, to cut the CPU time the driver spends recording and submitting work. Best compatibility, recommended for most games. |
 | **Nightly** | Everything in Stable, plus an emulator-focused change: textures that list several view formats keep UBWC, the Adreno bandwidth compression that the stock driver turns off for them. Emulators create most textures this way, so this saves memory bandwidth in many games. If a game shows broken graphics or wrong colors, use Stable for it. |
 
-Both are based on Mesa 26.3.0-devel (commit `b9a2bf372bf`). The Nightly change is in [`ubwc_list.patch`](ubwc_list.patch).
+Both are based on Mesa 26.3.1. The Nightly change is in [`ubwc_list.patch`](ubwc_list.patch).
+
+### Changes
+
+**1.1**
+- Fixed white screen / gray noise graphics on Snapdragon 865 / 865+ / 870 (Adreno 650)
+- Now based on Mesa 26.3.1, the latest stable Mesa release
+- New supported chips: Snapdragon 7 Gen 3 (Adreno 720), 7s Gen 3 / 7s Gen 2 / 6 Gen 1 (Adreno 710)
+
+**1.0**
+- First release
 
 ### Supported devices
 
@@ -33,6 +43,8 @@ Android 13 or newer, with one of these Snapdragon chips:
 | 8 Gen 1 / 8+ Gen 1 | Adreno 730 | ✅ |
 | 7+ Gen 2 | Adreno 725 | ✅ |
 | 7 Gen 4 | Adreno 722 | ✅ |
+| 7 Gen 3 | Adreno 720 | ✅ |
+| 7s Gen 3 / 7s Gen 2 / 6 Gen 1 | Adreno 710 | ✅ |
 | 7 Gen 1 | Adreno 644 | ✅ |
 | 888 / 888+ | Adreno 660 | ✅ |
 | 865 / 865+ / 870 | Adreno 650 | ✅ |
@@ -43,8 +55,6 @@ Android 13 or newer, with one of these Snapdragon chips:
 | 750G / 695 | Adreno 619 | ✅ |
 | 8s Gen 4 | Adreno 825 | ❌ |
 | 7+ Gen 3 | Adreno 732 | ❌ |
-| 7 Gen 3 | Adreno 720 | ❌ |
-| 7s Gen 3 / 7s Gen 2 / 6 Gen 1 | Adreno 710 | ❌ |
 
 ❌ = this Mesa version does not know the GPU, so the driver will not load.
 Exynos, MediaTek Dimensity and other chips with Mali or Xclipse GPUs are not supported.
@@ -71,10 +81,20 @@ Bones Driver는 퀄컴 Adreno GPU용 오픈소스 Vulkan 드라이버인 **Mesa 
 
 | 버전 | 설명 |
 |---|---|
-| **Stable** | 최신 Mesa 개발 스냅샷(26.3.0-devel)으로 빌드해 새 Turnip 수정 사항과 기능이 들어 있습니다. 드라이버 전체를 `-O3`로 최적화하고 최신 스냅드래곤의 Cortex-X3 계열 코어에 맞춰 튜닝해, 드라이버가 작업을 기록하고 제출하는 데 쓰는 CPU 시간을 줄였습니다. 호환성이 가장 좋아 대부분의 게임에 권장합니다. |
+| **Stable** | 최신 Mesa 정식 릴리스인 26.3.1로 빌드해 Turnip 수정 사항과 새 GPU 지원이 모두 들어 있습니다. 드라이버 전체를 `-O3`로 최적화하고 최신 스냅드래곤의 Cortex-X3 계열 코어에 맞춰 튜닝해, 드라이버가 작업을 기록하고 제출하는 데 쓰는 CPU 시간을 줄였습니다. 호환성이 가장 좋아 대부분의 게임에 권장합니다. |
 | **Nightly** | Stable의 모든 내용에 에뮬레이터용 수정을 더했습니다. 여러 뷰 포맷을 가진 텍스처도 UBWC(Adreno의 대역폭 압축)를 유지합니다. 기본 드라이버는 이런 텍스처에서 UBWC를 끄는데, 에뮬레이터는 대부분의 텍스처를 이렇게 만들기 때문에 많은 게임에서 메모리 대역폭을 아낄 수 있습니다. 화면이 깨지거나 색이 이상한 게임은 Stable을 쓰세요. |
 
-두 버전 모두 Mesa 26.3.0-devel(커밋 `b9a2bf372bf`) 기반입니다. Nightly의 수정 내용은 [`ubwc_list.patch`](ubwc_list.patch)에 있습니다.
+두 버전 모두 Mesa 26.3.1 기반입니다. Nightly의 수정 내용은 [`ubwc_list.patch`](ubwc_list.patch)에 있습니다.
+
+### 변경 사항
+
+**1.1**
+- 스냅드래곤 865 / 865+ / 870(Adreno 650)에서 화면이 하얗게 나오거나 회색 노이즈가 생기던 문제 수정
+- Mesa 최신 정식 릴리스 26.3.1 기반으로 변경
+- 지원 칩 추가: 스냅드래곤 7 Gen 3(Adreno 720), 7s Gen 3 / 7s Gen 2 / 6 Gen 1(Adreno 710)
+
+**1.0**
+- 첫 릴리스
 
 ### 지원 기기
 
@@ -90,6 +110,8 @@ Bones Driver는 퀄컴 Adreno GPU용 오픈소스 Vulkan 드라이버인 **Mesa 
 | 8 Gen 1 / 8+ Gen 1 | Adreno 730 | ✅ |
 | 7+ Gen 2 | Adreno 725 | ✅ |
 | 7 Gen 4 | Adreno 722 | ✅ |
+| 7 Gen 3 | Adreno 720 | ✅ |
+| 7s Gen 3 / 7s Gen 2 / 6 Gen 1 | Adreno 710 | ✅ |
 | 7 Gen 1 | Adreno 644 | ✅ |
 | 888 / 888+ | Adreno 660 | ✅ |
 | 865 / 865+ / 870 | Adreno 650 | ✅ |
@@ -100,8 +122,6 @@ Bones Driver는 퀄컴 Adreno GPU용 오픈소스 Vulkan 드라이버인 **Mesa 
 | 750G / 695 | Adreno 619 | ✅ |
 | 8s Gen 4 | Adreno 825 | ❌ |
 | 7+ Gen 3 | Adreno 732 | ❌ |
-| 7 Gen 3 | Adreno 720 | ❌ |
-| 7s Gen 3 / 7s Gen 2 / 6 Gen 1 | Adreno 710 | ❌ |
 
 ❌ = 이 Mesa 버전이 모르는 GPU라서 드라이버가 로드되지 않습니다.
 엑시노스, 미디어텍 디멘시티 등 Mali·Xclipse GPU를 쓰는 칩은 지원하지 않습니다.
