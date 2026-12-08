@@ -14,12 +14,17 @@ Download it from [Releases](../../releases).
 
 | Version | What it is |
 |---|---|
-| **Stable** | Built from Mesa 26.3.1, the latest stable Mesa release, with all its Turnip fixes and newer GPU support. The whole driver is compiled with `-O3` and tuned for the Cortex-X3 class cores of recent Snapdragon chips, to cut the CPU time the driver spends recording and submitting work. Best compatibility, recommended for most games. |
+| **Stable** | Built from the current Mesa development code (27.0-devel), with the newest Turnip fixes and support for Adreno 8xx (Snapdragon 8 Elite and newer). The whole driver is compiled with `-O3` and tuned for the Cortex-X3 class cores of recent Snapdragon chips, to cut the CPU time the driver spends recording and submitting work. Best compatibility, recommended for most games. |
 | **Nightly** | Everything in Stable, plus an emulator-focused change: textures that list several view formats keep UBWC, the Adreno bandwidth compression that the stock driver turns off for them. Emulators create most textures this way, so this saves memory bandwidth in many games. If a game shows broken graphics or wrong colors, use Stable for it. |
 
-Both are based on Mesa 26.3.1 with the shader crash fix in [`no_distribute_src_mods.patch`](no_distribute_src_mods.patch). The Nightly change is in [`ubwc_list.patch`](ubwc_list.patch).
+Both are based on Mesa 27.0-devel (main `1b3cfd4`) with the Adreno 8xx support in [`a8xx_support.patch`](a8xx_support.patch), adapted from [Banners-Turnip](https://github.com/The412Banner/Banners-Turnip), and the shader crash fix in [`no_distribute_src_mods.patch`](no_distribute_src_mods.patch). The Nightly change is in [`ubwc_list.patch`](ubwc_list.patch).
 
 ### Changes
+
+**1.3**
+- Fixed gray noise and smeared lines on Adreno 8xx GPUs (Snapdragon 8 Elite and newer)
+- Now based on the Mesa development code (27.0-devel), so Adreno 8xx works
+- New supported chip: Snapdragon 8s Gen 4 (Adreno 825)
 
 **1.2**
 - Fixed a crash while loading shaders in some games, for example The Legend of Zelda: Breath of the Wild in Cemu. It came from a shader compiler change in Mesa 26.3, which is turned off again ([`no_distribute_src_mods.patch`](no_distribute_src_mods.patch))
@@ -40,6 +45,7 @@ Android 13 or newer, with one of these Snapdragon chips:
 |---|---|---|
 | 8 Elite Gen 5 | Adreno 840 | ✅ |
 | 8 Elite | Adreno 830 | ✅ |
+| 8s Gen 4 | Adreno 825 | ✅ |
 | 8 Gen 3 | Adreno 750 | ✅ |
 | 8s Gen 3 | Adreno 735 | ✅ |
 | 8 Gen 2 | Adreno 740 | ✅ |
@@ -56,7 +62,6 @@ Android 13 or newer, with one of these Snapdragon chips:
 | 765G / 768G | Adreno 620 | ✅ |
 | 730 / 730G / 732G | Adreno 618 | ✅ |
 | 750G / 695 | Adreno 619 | ✅ |
-| 8s Gen 4 | Adreno 825 | ❌ |
 | 7+ Gen 3 | Adreno 732 | ❌ |
 
 ❌ = this Mesa version does not know the GPU, so the driver will not load.
@@ -84,12 +89,17 @@ Bones Driver는 퀄컴 Adreno GPU용 오픈소스 Vulkan 드라이버인 **Mesa 
 
 | 버전 | 설명 |
 |---|---|
-| **Stable** | 최신 Mesa 정식 릴리스인 26.3.1로 빌드해 Turnip 수정 사항과 새 GPU 지원이 모두 들어 있습니다. 드라이버 전체를 `-O3`로 최적화하고 최신 스냅드래곤의 Cortex-X3 계열 코어에 맞춰 튜닝해, 드라이버가 작업을 기록하고 제출하는 데 쓰는 CPU 시간을 줄였습니다. 호환성이 가장 좋아 대부분의 게임에 권장합니다. |
+| **Stable** | Mesa의 최신 개발 코드(27.0-devel)로 빌드해 가장 새로운 Turnip 수정 사항과 Adreno 8xx(스냅드래곤 8 Elite 이후) 지원이 들어 있습니다. 드라이버 전체를 `-O3`로 최적화하고 최신 스냅드래곤의 Cortex-X3 계열 코어에 맞춰 튜닝해, 드라이버가 작업을 기록하고 제출하는 데 쓰는 CPU 시간을 줄였습니다. 호환성이 가장 좋아 대부분의 게임에 권장합니다. |
 | **Nightly** | Stable의 모든 내용에 에뮬레이터용 수정을 더했습니다. 여러 뷰 포맷을 가진 텍스처도 UBWC(Adreno의 대역폭 압축)를 유지합니다. 기본 드라이버는 이런 텍스처에서 UBWC를 끄는데, 에뮬레이터는 대부분의 텍스처를 이렇게 만들기 때문에 많은 게임에서 메모리 대역폭을 아낄 수 있습니다. 화면이 깨지거나 색이 이상한 게임은 Stable을 쓰세요. |
 
-두 버전 모두 Mesa 26.3.1 기반이며, 셰이더 크래시 수정이 [`no_distribute_src_mods.patch`](no_distribute_src_mods.patch)에 있습니다. Nightly의 수정 내용은 [`ubwc_list.patch`](ubwc_list.patch)에 있습니다.
+두 버전 모두 Mesa 27.0-devel(main `1b3cfd4`) 기반입니다. Adreno 8xx 지원은 [Banners-Turnip](https://github.com/The412Banner/Banners-Turnip)의 패치를 가져와 다듬은 [`a8xx_support.patch`](a8xx_support.patch)에, 셰이더 크래시 수정은 [`no_distribute_src_mods.patch`](no_distribute_src_mods.patch)에 있습니다. Nightly의 수정 내용은 [`ubwc_list.patch`](ubwc_list.patch)에 있습니다.
 
 ### 변경 사항
+
+**1.3**
+- Adreno 8xx GPU(스냅드래곤 8 Elite 이후)에서 회색 노이즈와 줄이 번지던 화면 문제 수정
+- Mesa 개발 코드(27.0-devel) 기반으로 바꿔 Adreno 8xx가 동작합니다
+- 지원 칩 추가: 스냅드래곤 8s Gen 4(Adreno 825)
 
 **1.2**
 - 일부 게임에서 셰이더를 불러오다 꺼지던 문제 수정 (예: Cemu에서 젤다의 전설 브레스 오브 더 와일드). Mesa 26.3의 셰이더 컴파일러 변경 때문에 생긴 문제로, 그 변경을 다시 껐습니다([`no_distribute_src_mods.patch`](no_distribute_src_mods.patch))
@@ -110,6 +120,7 @@ Bones Driver는 퀄컴 Adreno GPU용 오픈소스 Vulkan 드라이버인 **Mesa 
 |---|---|---|
 | 8 Elite Gen 5 | Adreno 840 | ✅ |
 | 8 Elite | Adreno 830 | ✅ |
+| 8s Gen 4 | Adreno 825 | ✅ |
 | 8 Gen 3 | Adreno 750 | ✅ |
 | 8s Gen 3 | Adreno 735 | ✅ |
 | 8 Gen 2 | Adreno 740 | ✅ |
@@ -126,7 +137,6 @@ Bones Driver는 퀄컴 Adreno GPU용 오픈소스 Vulkan 드라이버인 **Mesa 
 | 765G / 768G | Adreno 620 | ✅ |
 | 730 / 730G / 732G | Adreno 618 | ✅ |
 | 750G / 695 | Adreno 619 | ✅ |
-| 8s Gen 4 | Adreno 825 | ❌ |
 | 7+ Gen 3 | Adreno 732 | ❌ |
 
 ❌ = 이 Mesa 버전이 모르는 GPU라서 드라이버가 로드되지 않습니다.
