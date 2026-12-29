@@ -78,6 +78,8 @@ The zip is in the standard Adrenotools format (`meta.json` + driver `.so`). In a
 
 Examples of emulators with this option: Cemu Bones, Dolphin, and Eden, Citron, Sudachi and other Switch emulators.
 
+To follow stable releases in [Driver Driver](https://github.com/chosen-man/driver-driver#add), use Advanced mode and finish or skip the walkthrough. Open **Drivers → Creators → Add own**, enter `aedurappa/BonesTurnipDriver` and tap **Add source**. You can also download the ZIP directly from [Releases](../../releases).
+
 ### License
 
 Mesa is under the MIT license, see [LICENSE](LICENSE). Mesa source: <https://gitlab.freedesktop.org/mesa/mesa>
@@ -157,6 +159,8 @@ Stable 1.5는 Mesa 27.0-devel(main `c2d46a57663`, MIT), Nightly 1.3은 Mesa 27.0
 zip 파일은 표준 Adrenotools 형식(`meta.json` + 드라이버 `.so`)입니다. 커스텀 GPU 드라이버 기능이 있는 에뮬레이터에서 압축을 풀지 말고 zip 파일 그대로 고르세요. 그다음 에뮬레이터 전체나 게임별로 드라이버를 선택하면 됩니다.
 
 이 기능이 있는 에뮬레이터 예: Cemu Bones, Dolphin, 그리고 Eden, Citron, Sudachi 같은 스위치 에뮬레이터.
+
+[Driver Driver](https://github.com/chosen-man/driver-driver#add)에서 정식 버전 업데이트를 확인하려면 **Advanced** 모드에서 안내를 마치거나 **Skip**을 누르세요. **Drivers → Creators → Add own**에서 `aedurappa/BonesTurnipDriver`를 입력하고 **Add source**를 누르면 됩니다. [Releases](../../releases)에서 ZIP 파일을 바로 받아도 됩니다.
 
 ### 라이선스
 
