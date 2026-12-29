@@ -160,7 +160,7 @@ zip 파일은 표준 Adrenotools 형식(`meta.json` + 드라이버 `.so`)입니�
 
 이 기능이 있는 에뮬레이터 예: Cemu Bones, Dolphin, 그리고 Eden, Citron, Sudachi 같은 스위치 에뮬레이터.
 
-[Driver Driver](https://github.com/chosen-man/driver-driver#add)에서 정식 버전 업데이트를 확인하려면 **Advanced** 모드에서 안내를 마치거나 **Skip**을 누르세요. **Drivers → Creators → Add own**에서 `aedurappa/BonesTurnipDriver`를 입력하고 **Add source**를 누르면 됩니다. [Releases](../../releases)에서 ZIP 파일을 바로 받아도 됩니다.
+[Driver Driver](https://github.com/chosen-man/driver-driver/blob/main/docs/start/ko.md)에서 새 정식 버전을 확인하려면 **고급** 모드에서 안내를 마치거나 <strong>건너뛰기</strong>를 누르세요. **드라이버 → 개발자 → 직접 추가** 메뉴에서 설명이 나오면 <strong>계속</strong>을 누르세요. `aedurappa/BonesTurnipDriver`를 입력한 뒤 <strong>출처 추가</strong>를 누르면 됩니다. [Releases](../../releases)에서 ZIP 파일을 바로 받아도 됩니다.
 
 ### 라이선스
 
