@@ -17,9 +17,14 @@ Download it from [Releases](../../releases).
 | **Stable** | Built from the current Mesa development code (27.0-devel), with the newest Turnip fixes and support for Adreno 8xx (Snapdragon 8 Elite and newer). The whole driver is compiled with `-O3` and tuned for the Cortex-X3 class cores of recent Snapdragon chips, to cut the CPU time the driver spends recording and submitting work. Best compatibility, recommended for most games. |
 | **Nightly** | Everything in Stable, plus an emulator-focused change: textures that list several view formats keep UBWC, the Adreno bandwidth compression that the stock driver turns off for them. Emulators create most textures this way, so this saves memory bandwidth in many games. If a game shows broken graphics or wrong colors, use Stable for it. |
 
-Stable 1.5 is based on Mesa 27.0-devel (main `c2d46a57663`, MIT), Nightly 1.3 on Mesa 27.0-devel (main `1b3cfd4`, MIT). Both have the Adreno 8xx support in [`a8xx_support.patch`](a8xx_support.patch), adapted from [Banners-Turnip](https://github.com/The412Banner/Banners-Turnip), and the shader crash fix in [`no_distribute_src_mods.patch`](no_distribute_src_mods.patch). The Nightly change is in [`ubwc_list.patch`](ubwc_list.patch).
+Stable 1.6 is based on Mesa 27.0-devel (main `156afc3340c`, MIT), Nightly 1.3 on Mesa 27.0-devel (main `1b3cfd4`, MIT). Both have the Adreno 8xx support in [`a8xx_support.patch`](a8xx_support.patch), adapted from [Banners-Turnip](https://github.com/The412Banner/Banners-Turnip), and the shader crash fix in [`no_distribute_src_mods.patch`](no_distribute_src_mods.patch). The Nightly change is in [`ubwc_list.patch`](ubwc_list.patch).
 
 ### Changes
+
+**1.6** (Stable)
+- Compatibility: updated to the latest Mesa development code (27.0-devel, 2027-01-01)
+- Compatibility: recent Mesa fixes, such as crash fixes when a shader or pipeline fails to build, and memory limit checks for very large images
+- Performance: Adreno 7xx shaders use more of the GPU's own instructions (addh, mad32.u16), with less shifting and masking
 
 **1.5** (Stable)
 - Compatibility: updated to the latest Mesa development code (27.0-devel, 2026-12-27)
@@ -97,9 +102,14 @@ Bones Driver는 퀄컴 Adreno GPU용 오픈소스 Vulkan 드라이버인 **Mesa 
 | **Stable** | Mesa의 최신 개발 코드(27.0-devel)로 빌드해 가장 새로운 Turnip 수정 사항과 Adreno 8xx(스냅드래곤 8 Elite 이후) 지원이 들어 있습니다. 드라이버 전체를 `-O3`로 최적화하고 최신 스냅드래곤의 Cortex-X3 계열 코어에 맞춰 튜닝해, 드라이버가 작업을 기록하고 제출하는 데 쓰는 CPU 시간을 줄였습니다. 호환성이 가장 좋아 대부분의 게임에 권장합니다. |
 | **Nightly** | Stable의 모든 내용에 에뮬레이터용 수정을 더했습니다. 여러 뷰 포맷을 가진 텍스처도 UBWC(Adreno의 대역폭 압축)를 유지합니다. 기본 드라이버는 이런 텍스처에서 UBWC를 끄는데, 에뮬레이터는 대부분의 텍스처를 이렇게 만들기 때문에 많은 게임에서 메모리 대역폭을 아낄 수 있습니다. 화면이 깨지거나 색이 이상한 게임은 Stable을 쓰세요. |
 
-Stable 1.5는 Mesa 27.0-devel(main `c2d46a57663`, MIT), Nightly 1.3은 Mesa 27.0-devel(main `1b3cfd4`, MIT) 기반입니다. Adreno 8xx 지원은 [Banners-Turnip](https://github.com/The412Banner/Banners-Turnip)의 패치를 가져와 다듬은 [`a8xx_support.patch`](a8xx_support.patch)에, 셰이더 크래시 수정은 [`no_distribute_src_mods.patch`](no_distribute_src_mods.patch)에 있습니다. Nightly의 수정 내용은 [`ubwc_list.patch`](ubwc_list.patch)에 있습니다.
+Stable 1.6은 Mesa 27.0-devel(main `156afc3340c`, MIT), Nightly 1.3은 Mesa 27.0-devel(main `1b3cfd4`, MIT) 기반입니다. Adreno 8xx 지원은 [Banners-Turnip](https://github.com/The412Banner/Banners-Turnip)의 패치를 가져와 다듬은 [`a8xx_support.patch`](a8xx_support.patch)에, 셰이더 크래시 수정은 [`no_distribute_src_mods.patch`](no_distribute_src_mods.patch)에 있습니다. Nightly의 수정 내용은 [`ubwc_list.patch`](ubwc_list.patch)에 있습니다.
 
 ### 변경 사항
+
+**1.6** (Stable)
+- 호환성: Mesa 최신 개발 코드(27.0-devel, 2027-01-01)로 업데이트
+- 호환성: 셰이더나 파이프라인을 만들지 못할 때의 크래시 수정, 아주 큰 이미지의 메모리 한도 검사 등 Mesa의 최신 수정 포함
+- 성능: Adreno 7xx 셰이더가 GPU 전용 명령(addh, mad32.u16)을 더 써서 비트 이동·마스크 작업이 줄었습니다
 
 **1.5** (Stable)
 - 호환성: Mesa 최신 개발 코드(27.0-devel, 2026-12-27)로 업데이트
