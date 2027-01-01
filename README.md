@@ -1,5 +1,9 @@
 # Bones Turnip Driver
 
+[![Support on Ko-fi](https://img.shields.io/badge/Ko--fi-Support%20development-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/aedurappa)
+
+Voluntary tips help support ongoing development, testing hardware, and maintenance. Thank you for your support!
+
 [English](#english) · [한국어](#한국어)
 
 ---
